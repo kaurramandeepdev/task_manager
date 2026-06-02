@@ -1,8 +1,6 @@
 import 'package:task_manager/features/task/domain/usecases/delete_tasks_usecase.dart';
 import 'package:task_manager/features/task/presentation/providers/task_dependencies.dart';
 import 'package:task_manager/features/task/presentation/providers/task_state.dart';
-
-import '../../domain/entities/task.dart';
 import '../../domain/usecases/create_task_usecase.dart';
 import 'package:flutter_riverpod/legacy.dart';
 

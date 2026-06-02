@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import '../../../../core/error/api_error_handler.dart';
 import '../models/task_model.dart';
 
 
@@ -29,11 +30,7 @@ class TaskRemoteDataSource {
       // );
 
     } on DioException catch (e) {
-      final message =
-          e.response?.data['message'] ??
-              'Task creation failed';
-
-      throw Exception(message);
+      throw handleDioError(e);
     }
 
   }
@@ -43,36 +40,50 @@ class TaskRemoteDataSource {
     required String title,
     required bool completed,
   }) async {
+    try{
 
-    final response =
-    await dio.put(
-      '/task/$id',
-      data: {
-        'title': title,
-        'completed': completed,
-      },
-    );
+      final response =
+      await dio.put(
+        '/task/$id',
+        data: {
+          'title': title,
+          'completed': completed,
+        },
+      );
 
-    return TaskModel.fromJson(
-      response.data['data'],
-    );
+      return TaskModel.fromJson(
+        response.data['data'],
+      );
+    } on DioException catch (e) {
+      throw handleDioError(e);
+    }
   }
   Future<List<TaskModel>> getTasks() async {
-    final response = await dio.get('/task');
+    try{
+      final response = await dio.get('/task');
 
-    return (response.data['data'] as List)
-        .map(
-          (task) => TaskModel.fromJson(task),
-    )
-        .toList();
+      return (response.data['data'] as List)
+          .map(
+            (task) => TaskModel.fromJson(task),
+      )
+          .toList();
+    } on DioException catch (e) {
+      throw handleDioError(e);
+    }
+
   }
 
   Future<void> deleteTask({
     required int id,
   }) async {
-    await dio.delete(
-      '/task/$id',
-    );
+    try{
+      await dio.delete(
+        '/task/$id',
+      );
+    } on DioException catch (e) {
+      throw handleDioError(e);
+    }
+
 
   }
 
